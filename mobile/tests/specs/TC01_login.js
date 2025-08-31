@@ -15,9 +15,11 @@ describe('Simple Appium Test', () => {
         // Wait for email input to be displayed (increase timeout)
         await $(loginScreen.loginEmail).waitForDisplayed({ timeout: 10000 });
 
-        // Fill in email and password
-        await $(loginScreen.loginEmail).setValue('aisana.b+1@amegacorp.com');
-        await $(loginScreen.loginPassword).setValue('Tester01');
+    // Import credentials
+    const { credentials } = await import('../screenObjects/credentials.js');
+    // Fill in email and password
+    await $(loginScreen.loginEmail).setValue(credentials.email);
+    await $(loginScreen.loginPassword).setValue(credentials.password);
         
 
         // Press the login button
